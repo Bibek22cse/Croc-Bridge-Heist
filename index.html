@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09111c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Croc Bridge Heist — Thief vs Police</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud-bar">
+      <div class="hud-group">
+        <span class="badge" id="levelBadge">LEVEL 1</span>
+        <span class="hud-label">Phase: <strong id="phaseLabel">City Chase</strong></span>
+      </div>
+      <div class="hud-group progress-wrap">
+        <span class="hud-label">Escape Progress</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">Police Gap: <strong id="policeDistLabel">Safe</strong></span>
+        <button id="muteBtn" class="icon-btn" title="Toggle Sound">🔊 Sound On</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="1000" height="520"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1 id="overlayTitle">CROC BRIDGE HEIST</h1>
+          <p id="overlaySubtitle" class="subtitle">
+            Run from the police, leap across the living crocodile bridge, and survive!
+          </p>
+
+          <div id="outcomeRules" class="rules-grid">
+            <div class="rule-item safe">
+              <span class="rule-icon">🐊</span>
+              <div>
+                <strong>Land on Croc Back</strong>
+                <small>Safe! Bounce across the river</small>
+              </div>
+            </div>
+            <div class="rule-item danger">
+              <span class="rule-icon">🌊</span>
+              <div>
+                <strong>Drop into Water</strong>
+                <small>Lose! Miss a croc &amp; drown</small>
+              </div>
+            </div>
+            <div class="rule-item danger">
+              <span class="rule-icon">🦷</span>
+              <div>
+                <strong>Eaten by Crocodile</strong>
+                <small>Lose! Avoid snapping jaws</small>
+              </div>
+            </div>
+            <div class="rule-item danger">
+              <span class="rule-icon">🚓</span>
+              <div>
+                <strong>Caught by Police</strong>
+                <small>Lose! Don't slow down</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-hint">
+            <span><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>Click</kbd> Jump</span>
+            <span><kbd>→</kbd> or <kbd>D</kbd> Sprint</span>
+            <span><kbd>←</kbd> or <kbd>A</kbd> Slow</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="startBtn" class="primary-btn">Start Chase</button>
+            <button id="nextLevelBtn" class="secondary-btn hidden">Next Level →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch-controls" aria-label="Mobile Touch Controls">
+      <div class="touch-left">
+        <button id="btnSlow" class="touch-btn speed-btn" type="button">
+          <span class="touch-icon">◀</span>
+          <span class="touch-label">SLOW</span>
+        </button>
+        <button id="btnSprint" class="touch-btn speed-btn" type="button">
+          <span class="touch-label">SPRINT</span>
+          <span class="touch-icon">▶</span>
+        </button>
+      </div>
+      <div class="touch-right">
+        <button id="btnJump" class="touch-btn jump-btn" type="button">
+          <span class="touch-icon">⬆</span>
+          <span class="touch-label">JUMP</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
